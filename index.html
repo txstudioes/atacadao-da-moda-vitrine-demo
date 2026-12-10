@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Vitrine do Atacadão da Moda, em Rio Bananal, ES. Moda feminina, masculina, infantil e plus size, moda praia e verão e cama, mesa e banho, no atacado e no varejo." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfdff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d" />
+    <!-- Compartilhamento (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Atacadão da Moda" />
+    <meta property="og:title" content="Atacadão da Moda | Atacado e varejo de moda em Rio Bananal, ES" />
+    <meta property="og:description" content="Vitrine do Atacadão da Moda, em Rio Bananal, ES. Moda feminina, masculina, infantil e plus size, moda praia e verão e cama, mesa e banho, no atacado e no varejo." />
+    <meta property="og:image" content="assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Novidades expostas na vitrine da loja" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Atacadão da Moda | Atacado e varejo de moda em Rio Bananal, ES" />
+    <meta name="twitter:description" content="Vitrine do Atacadão da Moda, em Rio Bananal, ES. Moda feminina, masculina, infantil e plus size, moda praia e verão e cama, mesa e banho, no atacado e no varejo." />
+    <meta name="twitter:image" content="assets/og-image.jpg" />
+    <link rel="icon" href="data:," />
+    <title>Atacadão da Moda | Atacado e varejo de moda em Rio Bananal, ES — Vitrine DEMO</title>
+    <!-- Dados estruturados: negócio local (Google) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ClothingStore",
+        "name": "Atacadão da Moda",
+        "image": "assets/og-image.jpg",
+        "telephone": "+55 27 99660-1200",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Guerino Ceolin, 126, Bairro Santo Antônio",
+          "addressLocality": "Rio Bananal",
+          "addressRegion": "ES",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "17:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:00",
+            "closes": "12:00"
+          }
+        ],
+        "sameAs": ["https://www.instagram.com/atacadao_da_moda_rb"]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // Versão inicial da vitrine: segue o tema do aparelho até o visitante trocar no botão.
+      try {
+        var prefereEscuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", prefereEscuro ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fbfdff;
+        --surface: #e9f2f9;
+        --card: #ffffff;
+        --ink: #22303c;
+        --ink-soft: #5d6d7a;
+        --line: #d7e3ee;
+        --accent: #c8102e;
+        --accent-ink: #ffffff;
+        --wa: #128c4b;
+        --wa-ink: #ffffff;
+        --demo-bg: #d9e9f6;
+        --demo-ink: #1d3a57;
+        --footer-bg: #e9f2f9;
+        --footer-ink: #22303c;
+        --shadow: 0 1px 3px rgba(30, 55, 80, 0.05);
+      }
+      /* Versão preta */
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0b0b0d;
+        --surface: #17171b;
+        --card: #121216;
+        --ink: #f4f4f6;
+        --ink-soft: #a3a3ad;
+        --line: #26262d;
+        --accent: #e5484d;
+        --accent-ink: #ffffff;
+        --wa: #1eb85c;
+        --wa-ink: #0c2416;
+        --demo-bg: #1d1d22;
+        --demo-ink: #f4f4f6;
+        --footer-bg: #060607;
+        --footer-ink: #e6e6ea;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Barlow", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      /* Link de atalho para teclado e leitor de tela: invisível até receber foco */
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -100px;
+        z-index: 50;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 0.6rem 1rem;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .skip-link:focus-visible { top: 0.5rem; }
+
+      /* Faixa de demonstração */
+      .demo-bar {
+        background: var(--demo-bg);
+        color: var(--demo-ink);
+        text-align: center;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.35em;
+        text-indent: 0.35em;
+        padding: 0.45rem 1rem;
+        text-transform: uppercase;
+      }
+
+      /* Cabeçalho compacto, fixo no topo (padrão marketplace) */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0.7rem 1rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .brand { min-width: 0; }
+      .brand h1 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.55rem;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .brand h1 .accent-mark { color: var(--accent); }
+      .brand p {
+        margin: 0.15rem 0 0;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* Troca de versão: branca ou preta */
+      .seg {
+        margin-left: auto;
+        flex: none;
+        display: inline-flex;
+        gap: 0.15rem;
+        padding: 0.15rem;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+      }
+      .seg-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 2.25rem;
+        padding: 0.35rem 0.75rem;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink-soft);
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+      .seg-btn svg { width: 0.95rem; height: 0.95rem; flex: none; }
+      .seg-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+      /* Busca */
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        padding: 0 0.9rem;
+      }
+      .search svg { width: 1.1rem; height: 1.1rem; flex: none; color: var(--ink-soft); }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 1rem;
+        min-height: 2.7rem;
+        outline: none;
+      }
+      .search input::placeholder { color: var(--ink-soft); }
+
+      /* Categorias */
+      .cats {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+        padding-bottom: 0.15rem;
+      }
+      .chip {
+        flex: none;
+        min-height: 2.4rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        color: var(--ink-soft);
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        body, .topbar, .card, .info, footer {
+          transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+      }
+
+      main { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+      .count {
+        margin: 1.1rem 0 0.7rem;
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+      }
+      .count strong { color: var(--ink); }
+
+      /* Grade de produtos: foto em cima, nome curto, preço em destaque */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+      @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 0.85rem; } }
+      @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+      }
+      .card[hidden] { display: none; }
+      .card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        background: var(--surface);
+      }
+      .card-body {
+        padding: 0.65rem 0.75rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        flex: 1;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 500;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .card .detail {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card .price {
+        margin: auto 0 0;
+        padding-top: 0.45rem;
+        font-weight: 700;
+        font-size: 1.28rem;
+        color: var(--accent);
+        line-height: 1.1;
+      }
+      .card .price.consult { font-size: 1.05rem; }
+      .card .order {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-top: 0.35rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--wa);
+      }
+      .card .order svg { width: 1rem; height: 1rem; flex: none; }
+
+      .empty {
+        border: 1px dashed var(--line);
+        border-radius: 0.75rem;
+        padding: 2rem 1rem;
+        text-align: center;
+        color: var(--ink-soft);
+      }
+      .empty p { margin: 0 0 0.8rem; }
+      .empty button {
+        min-height: 2.6rem;
+        padding: 0.5rem 1.1rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* Informações: bloco único e enxuto no fim da página */
+      .info { margin-top: 2.2rem; }
+      .info h2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.35rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin: 0 0 0.6rem;
+      }
+      .info ul {
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem 1rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+      }
+      .info li {
+        display: flex;
+        gap: 0.7rem;
+        align-items: flex-start;
+        padding: 0.6rem 0;
+        font-size: 0.97rem;
+        line-height: 1.4;
+      }
+      .info li + li { border-top: 1px solid var(--line); }
+      .info svg { width: 1.2rem; height: 1.2rem; flex: none; margin-top: 0.1rem; color: var(--accent); }
+      .info li span { color: var(--ink-soft); }
+      .info li a { color: var(--ink); font-weight: 600; text-decoration: none; }
+      .info li a:hover { text-decoration: underline; }
+
+      footer {
+        margin-top: 2rem;
+        background: var(--footer-bg);
+        color: var(--footer-ink);
+        border-top: 3px solid var(--accent);
+        text-align: center;
+        padding: 1.1rem 1.25rem 1.3rem;
+      }
+      footer p { margin: 0.1rem 0; font-size: 0.92rem; }
+      footer .foot-name { font-weight: 700; }
+      footer .foot-demo { opacity: 0.85; font-size: 0.82rem; margin-top: 0.45rem; }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Ícone do WhatsApp definido uma vez só e reutilizado em todos os cards -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.8c2.16 0 4.19.84 5.72 2.37a8.03 8.03 0 0 1 2.36 5.72c0 4.47-3.63 8.1-8.09 8.1-1.51 0-2.99-.42-4.28-1.22l-.31-.18-3.18.83.85-3.1-.2-.32a8.05 8.05 0 0 1-1.23-4.29c0-4.46 3.64-8.09 8.1-8.09m-3.8 4.32c-.16 0-.42.06-.64.34-.22.29-.83.86-.83 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28-.25-.13-1.47-.74-1.7-.82-.23-.08-.39-.13-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.54.07-.25-.13-1.06-.39-2.02-1.25-.75-.66-1.25-1.47-1.39-1.72-.15-.25-.02-.39.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43z"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="demo-bar">Demonstração</div>
+
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand-row">
+          <div class="brand">
+            <h1>Atacadão <span class="accent-mark">da Moda</span></h1>
+            <p>Rio Bananal, ES · Atacado e varejo</p>
+          </div>
+          <div class="seg" role="group" aria-label="Versão da vitrine">
+            <button type="button" class="seg-btn" data-set-theme="light" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              Branca
+            </button>
+            <button type="button" class="seg-btn" data-set-theme="dark" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              Preta
+            </button>
+          </div>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="busca" placeholder="Buscar na loja" autocomplete="off" aria-label="Buscar produtos na loja" />
+        </label>
+        <nav class="cats" aria-label="Categorias">
+          <button type="button" class="chip" data-cat="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-cat="feminino" aria-pressed="false">Feminino</button>
+          <button type="button" class="chip" data-cat="masculino" aria-pressed="false">Masculino</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <p class="count" id="contador" role="status" aria-live="polite"><strong>8 produtos</strong></p>
+
+      <div class="grid" id="grade">
+        <a class="card" data-cat="feminino" data-name="short jeans com brilho" href="https://wa.me/5527996601200" data-msg="Olá! Vi o short jeans com brilho (R$ 80,00) na vitrine e quero saber mais." target="_blank" rel="noopener" aria-label="Short jeans com brilho, R$ 80,00. Pedir no WhatsApp">
+          <img src="assets/01-2026-12-09-short-jeans-brilho-80.jpg" alt="Short jeans com brilho" width="900" height="1030" fetchpriority="high" decoding="async" />
+          <div class="card-body">
+            <h2>Short jeans com brilho</h2>
+            <p class="detail">Tamanhos 34 ao 44</p>
+            <p class="price">R$ 80,00</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="feminino" data-name="novidades da vitrine" href="https://wa.me/5527996601200" data-msg="Olá! Vi as novidades da vitrine e quero saber os valores." target="_blank" rel="noopener" aria-label="Novidades da vitrine, consultar valor. Pedir no WhatsApp">
+          <img src="assets/02-2026-12-02-vitrine-novidades.jpg" alt="Novidades expostas na vitrine da loja" width="900" height="1025" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <h2>Novidades da vitrine</h2>
+            <p class="price consult">Consultar valor</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="feminino" data-name="short" href="https://wa.me/5527996601200" data-msg="Olá! Vi o short (R$ 80,00) na vitrine e quero saber mais." target="_blank" rel="noopener" aria-label="Short, R$ 80,00. Pedir no WhatsApp">
+          <img src="assets/03-2026-12-02-short-80.jpg" alt="Short" width="900" height="1094" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <h2>Short</h2>
+            <p class="price">R$ 80,00</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="feminino" data-name="vestido de verão" href="https://wa.me/5527996601200" data-msg="Olá! Vi o vestido de verão (R$ 90,00) na vitrine e quero saber mais." target="_blank" rel="noopener" aria-label="Vestido de verão, R$ 90,00. Pedir no WhatsApp">
+          <img src="assets/04-2026-12-01-vestido-verao-90.jpg" alt="Vestido de verão" width="900" height="1191" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <h2>Vestido de verão</h2>
+            <p class="price">R$ 90,00</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="feminino" data-name="macaquinho" href="https://wa.me/5527996601200" data-msg="Olá! Vi o macaquinho na vitrine e quero saber o valor." target="_blank" rel="noopener" aria-label="Macaquinho, consultar valor. Pedir no WhatsApp">
+          <img src="assets/05-2026-12-01-macaquinho.jpg" alt="Macaquinho" width="900" height="1108" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <h2>Macaquinho</h2>
+            <p class="price consult">Consultar valor</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="feminino" data-name="conjunto vermelho" href="https://wa.me/5527996601200" data-msg="Olá! Vi o conjunto vermelho (R$ 90,00) na vitrine e quero saber mais." target="_blank" rel="noopener" aria-label="Conjunto vermelho, R$ 90,00. Pedir no WhatsApp">
+          <img src="assets/06-2026-12-01-conjunto-vermelho-90.jpg" alt="Conjunto vermelho" width="900" height="1122" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <h2>Conjunto vermelho</h2>
+            <p class="price">R$ 90,00</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="feminino" data-name="modelo queridinho" href="https://wa.me/5527996601200" data-msg="Olá! Vi o modelo queridinho (R$ 70,00) na vitrine e quero saber mais." target="_blank" rel="noopener" aria-label="Modelo queridinho, R$ 70,00. Pedir no WhatsApp">
+          <img src="assets/07-2026-12-01-modelo-queridinho-70.jpg" alt="Modelo queridinho da loja" width="900" height="1200" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <h2>Modelo queridinho</h2>
+            <p class="price">R$ 70,00</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="masculino" data-name="camisas uv agro" href="https://wa.me/5527996601200" data-msg="Olá! Vi as camisas UV agro (R$ 30,00) na vitrine e quero saber mais." target="_blank" rel="noopener" aria-label="Camisas UV agro, R$ 30,00. Pedir no WhatsApp">
+          <img src="assets/08-2026-12-01-camisas-uv-agro-30.jpg" alt="Camisas UV agro" width="900" height="1027" loading="lazy" decoding="async" />
+          <div class="card-body">
+            <h2>Camisas UV agro</h2>
+            <p class="price">R$ 30,00</p>
+            <span class="order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Pedir no WhatsApp</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="empty" id="vazio" hidden>
+        <p>Nenhum produto encontrado.</p>
+        <button type="button" id="limpar">Limpar busca</button>
+      </div>
+
+      <section class="info" aria-labelledby="informacoes">
+        <h2 id="informacoes">Informações da loja</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Av. Guerino Ceolin, 126, Bairro Santo Antônio, Rio Bananal, ES, ao lado do Supermercado Arpini</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Segunda a sexta, das 8h às 17h30; sábado, das 8h às 12h</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+            <a href="https://wa.me/5527996601200" data-msg="Olá! Vi a vitrine do Atacadão da Moda e quero fazer um pedido." target="_blank" rel="noopener">WhatsApp (27) 99660-1200</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            <a href="https://www.instagram.com/atacadao_da_moda_rb" target="_blank" rel="noopener">Instagram @atacadao_da_moda_rb</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p class="foot-name">Atacadão da Moda</p>
+      <p>Av. Guerino Ceolin, 126, Bairro Santo Antônio, Rio Bananal, ES</p>
+      <p class="foot-demo">Vitrine de demonstração</p>
+    </footer>
+
+    <script>
+      "use strict";
+      // Monta os links do WhatsApp com a mensagem pronta de cada produto.
+      document.querySelectorAll("a[data-msg]").forEach(function (a) {
+        a.href = "https://wa.me/5527996601200?text=" + encodeURIComponent(a.getAttribute("data-msg"));
+      });
+
+      // Troca entre a versão branca e a versão preta da vitrine.
+      const rootEl = document.documentElement;
+      function syncThemeButtons() {
+        const current = rootEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-set-theme") === current ? "true" : "false");
+        });
+      }
+      document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          rootEl.setAttribute("data-theme", btn.getAttribute("data-set-theme"));
+          syncThemeButtons();
+        });
+      });
+      syncThemeButtons();
+
+      // Busca e filtro por categoria, no padrão das lojas grandes.
+      const cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+      const chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+      const busca = document.getElementById("busca");
+      const contador = document.getElementById("contador");
+      const vazio = document.getElementById("vazio");
+      let categoriaAtual = "todos";
+
+      function normalizar(texto) {
+        return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+      function aplicarFiltro() {
+        const termo = normalizar(busca.value.trim());
+        let visiveis = 0;
+        cards.forEach(function (card) {
+          const bateCategoria = categoriaAtual === "todos" || card.getAttribute("data-cat") === categoriaAtual;
+          const bateBusca = !termo || normalizar(card.getAttribute("data-name")).indexOf(termo) !== -1;
+          const mostra = bateCategoria && bateBusca;
+          card.hidden = !mostra;
+          if (mostra) visiveis++;
+        });
+        contador.innerHTML = "<strong>" + visiveis + (visiveis === 1 ? " produto" : " produtos") + "</strong>";
+        vazio.hidden = visiveis !== 0;
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          categoriaAtual = chip.getAttribute("data-cat");
+          chips.forEach(function (c) {
+            c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+          });
+          aplicarFiltro();
+        });
+      });
+      busca.addEventListener("input", aplicarFiltro);
+      document.getElementById("limpar").addEventListener("click", function () {
+        busca.value = "";
+        categoriaAtual = "todos";
+        chips.forEach(function (c) {
+          c.setAttribute("aria-pressed", c.getAttribute("data-cat") === "todos" ? "true" : "false");
+        });
+        aplicarFiltro();
+        busca.focus();
+      });
+    </script>
+  </body>
+</html>
